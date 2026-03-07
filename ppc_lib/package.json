@@ -1,0 +1,13 @@
+{
+  "name": "ppc_lib",
+  "version": "1.0.0",
+  "description": "powerpc assembler, disassembler and simulator",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "main": "node main.ts",
+    "test": "echo \"no test script yet\""
+  }
+}
