@@ -82,9 +82,7 @@ function GenMachineCode(instruction: Instruction): number{
  }
 }
 
-function GenMachineCodeD(dinst: InstructionDForm){
-
-}
+// Fixed Point Load Instructions
 
 function Lbz(rt, ra, d): Instruction{
   return {
@@ -95,3 +93,37 @@ function Lbz(rt, ra, d): Instruction{
     d: d
   };
 }
+
+function Lbzu(rt, ra, d): Instruction{
+  return {
+    form: "dform",
+    opcode: 35,
+    rt: rt,
+    ra: ra,
+    d: d
+  };
+}
+
+function Lbzx(rt, ra, rb): Instruction{
+  return {
+    form: "xform",
+    opcode: 31,
+    rt: rt,
+    ra: ra,
+    rb: rb,
+    func: 87
+  };
+}
+
+function Lbzux(rt, ra, rb): Instruction{
+  return {
+    form: "xform",
+    opcode: 31,
+    rt: rt,
+    ra: ra,
+    rb: rb,
+    func: 119
+  };
+}
+
+
