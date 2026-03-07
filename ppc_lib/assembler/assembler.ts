@@ -18,20 +18,34 @@ type XForm = {
   func: number
 }
 
+type InstructionDForm = {
+  form: "dform",
+  opcode: number,
+  rt: number,
+  ra: number,
+  d: number
+}
+
+type InstructionXForm = {
+  form: "xform",
+  opcode: number,
+  rt: number,
+  ra: number,
+  rb: number,
+  func: number
+}
+
+type Instruction = InstructionDForm | InstructionXForm;
+
 type MachineCodeBuffer = {
   opcode: number,
   itype: InstructionType,
   contents: DForm | XForm
 }
 
-interface IAssembler{
-  Lbz(rt, ra, d): MachineCodeBuffer;
-}
-
 type Assembler = {
   Run: () => void;
-  PrintMachineCode: (buffer: MachineCodeBuffer) => void;
-  Lbz: (rt: number, rd: number, d: number) => MachineCodeBuffer;
+  Lbz: (rt: number, rd: number, d: number) => Instruction;
 }
 
 // but what if you want to incrementally implement the interface?
@@ -40,36 +54,44 @@ type Assembler = {
 export function CreateAssembler(): Assembler{
   return{
     Run: Run,
-    PrintMachineCode: PrintMachineCode,
     Lbz: Lbz
   };
 }
 
 function Run(){
   let buffer = Lbz(0, 0, 0);
-  PrintMachineCode(buffer);
+  const mw = GenMachineCode(buffer);
+  console.assert(mw === 0x88_00_00_00);
+  console.log(mw.toString(16));
 }
 
-function PrintMachineCode(buffer: MachineCodeBuffer){
- if(buffer.itype == InstructionType.Dform){
+function GenMachineCode(instruction: Instruction): number{
+ if(instruction.form == "dform"){
    console.log("DForm instruction");
+   let machine_word: number = instruction.opcode;
+   machine_word <<= 5;
+   machine_word |= instruction.rt;
+   machine_word <<= 5;
+   machine_word |= instruction.ra;
+   machine_word <<= 16;
+   machine_word |= instruction.d;
+   return machine_word >>> 0; // required because << operator in js implicitly converts to signed
  }
- else if(buffer.itype == InstructionType.Xform){
+ else if(instruction.form == "xform"){
    console.log("XForm instruction");
  }
 }
 
-function Lbz(rt, ra, d): MachineCodeBuffer{
-  return {
-    opcode: 34,
-    itype: InstructionType.Dform,
-    contents:{
-      rt: rt,
-      ra: ra,
-      d: d
-    }
-  }
+function GenMachineCodeD(dinst: InstructionDForm){
+
 }
 
-const asm2 = CreateAssembler();
-asm2.Run();
+function Lbz(rt, ra, d): Instruction{
+  return {
+    form: "dform",
+    opcode: 34,
+    rt: rt,
+    ra: ra,
+    d: d
+  };
+}
