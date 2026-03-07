@@ -4,10 +4,13 @@
   "description": "powerpc assembler, disassembler and simulator",
   "license": "ISC",
   "author": "",
-  "type": "commonjs",
+  "type": "module",
   "main": "index.js",
   "scripts": {
     "main": "node main.ts",
     "test": "echo \"no test script yet\""
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
   }
 }
