@@ -1,23 +1,3 @@
-const InstructionType = {
-  Dform: "dform",
-  Xform: "xform",
-} as const;
-
-type InstructionType = (typeof InstructionType)[keyof typeof InstructionType];
-
-type DForm = {
-  rt: number,
-  ra: number,
-  d: number
-}
-
-type XForm = {
-  rt: number,
-  ra: number,
-  rb: number,
-  func: number
-}
-
 type InstructionDForm = {
   form: "dform",
   opcode: number,
@@ -45,12 +25,6 @@ type InstructionDsForm = {
 }
 
 type Instruction = InstructionDForm | InstructionXForm | InstructionDsForm;
-
-type MachineCodeBuffer = {
-  opcode: number,
-  itype: InstructionType,
-  contents: DForm | XForm
-}
 
 type Assembler = {
   Run: () => void;
@@ -88,6 +62,7 @@ function GenMachineCode(instruction: Instruction): number{
  }
  else if(instruction.form == "xform"){
    console.log("XForm instruction");
+   let machine_word: number = instruction.opcode;
  }
 }
 
@@ -337,3 +312,5 @@ function ldux(rt, ra, rb): Instruction{
     func: 53
   };
 }
+
+
