@@ -35,7 +35,16 @@ type InstructionXForm = {
   func: number
 }
 
-type Instruction = InstructionDForm | InstructionXForm;
+type InstructionDsForm = {
+  form: "dsform",
+  opcode: number,
+  rt: number,
+  ra: number,
+  ds: number,
+  func: number
+}
+
+type Instruction = InstructionDForm | InstructionXForm | InstructionDsForm;
 
 type MachineCodeBuffer = {
   opcode: number,
@@ -231,3 +240,23 @@ function Lwzx(rt, ra, rb): Instruction{
   };
 }
 
+function Lwzu(rt, ra, d): Instruction{
+  return {
+    form: "dform",
+    opcode: 33,
+    rt: rt,
+    ra: ra,
+    d: d
+  };
+}
+
+function Lwzux(rt, ra, rb): Instruction{
+  return {
+    form: "xform",
+    opcode: 31,
+    rt: rt,
+    ra: ra,
+    rb: rb,
+    func: 55
+  };
+}
