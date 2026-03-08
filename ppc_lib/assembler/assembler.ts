@@ -126,4 +126,108 @@ function Lbzux(rt, ra, rb): Instruction{
   };
 }
 
+function Lhz(rt, ra, d): Instruction{
+  return {
+    form: "dform",
+    opcode: 40,
+    rt: rt,
+    ra: ra,
+    d: d,
+  };
+}
+
+function Lhzx(rt, ra, rb): Instruction{
+  return {
+    form: "xform",
+    opcode: 40,
+    rt: rt,
+    ra: ra,
+    rb: rb,
+    func: 279
+  };
+}
+
+function Lhzu(rt, ra, d): Instruction{
+  return {
+    form: "dform",
+    opcode: 41,
+    rt: rt,
+    ra: ra,
+    d: d,
+  };
+}
+
+function Lhzux(rt, ra, rb): Instruction{
+  return {
+    form: "xform",
+    opcode: 31,
+    rt: rt,
+    ra: ra,
+    rb: rb,
+    func: 311,
+  };
+}
+
+function Lha(rt, ra, d): Instruction{
+  return {
+    form: "dform",
+    opcode: 42,
+    rt: rt,
+    ra: ra,
+    d: d,
+  };
+}
+
+function Lhax(rt, ra, rb): Instruction{
+  return {
+    form: "xform",
+    opcode: 31,
+    rt: rt,
+    ra: ra,
+    rb: rb,
+    func: 343
+  };
+}
+
+function Lhau(rt, ra, d): Instruction{
+  return {
+    form: "dform",
+    opcode: 43,
+    rt: rt,
+    ra: ra,
+    d: d,
+  };
+}
+
+function Lhaux(rt, ra, rb): Instruction{
+  return {
+    form: "xform",
+    opcode: 31,
+    rt: rt,
+    ra: ra,
+    rb: rb,
+    func: 375
+  };
+}
+
+function Lwz(rt, ra, d): Instruction{
+  return {
+    form: "dform",
+    opcode: 32,
+    rt: rt,
+    ra: ra,
+    d: d
+  };
+}
+
+function Lwzx(rt, ra, rb): Instruction{
+  return {
+    form: "xform",
+    opcode: 31,
+    rt: rt,
+    ra: ra,
+    rb: rb,
+    func: 23
+  };
+}
 
