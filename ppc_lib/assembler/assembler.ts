@@ -260,3 +260,80 @@ function Lwzux(rt, ra, rb): Instruction{
     func: 55
   };
 }
+
+function Lwa(rt, ra, ds): Instruction{
+  return {
+    form: "dsform",
+    opcode: 58,
+    rt: rt,
+    ra: ra,
+    ds: ds,
+    func: 2
+  };
+}
+
+function lwax(rt, ra, rb): Instruction{
+  return {
+    form: "xform",
+    opcode: 31,
+    rt: rt,
+    ra: ra,
+    rb: rb,
+    func: 341
+  };
+}
+
+function lwaux(rt, ra, rb): Instruction{
+  return {
+    form: "xform",
+    opcode: 31,
+    rt: rt,
+    ra: ra,
+    rb: rb,
+    func: 373
+  };
+}
+
+function ld(rt, ra, ds): Instruction{
+  return {
+    form: "dsform",
+    opcode: 58,
+    rt: rt,
+    ra: ra,
+    ds: ds,
+    func: 0
+  };
+}
+
+function ldx(rt, ra, rb): Instruction{
+  return {
+    form: "xform",
+    opcode: 31,
+    rt: rt,
+    ra: ra,
+    rb: rb,
+    func: 21
+  };
+}
+
+function ldu(rt, ra, ds): Instruction{
+  return {
+    form: "dsform",
+    opcode: 58,
+    rt: rt,
+    ra: ra,
+    ds: ds,
+    func: 1
+  };
+}
+
+function ldux(rt, ra, rb): Instruction{
+  return {
+    form: "xform",
+    opcode: 31,
+    rt: rt,
+    ra: ra,
+    rb: rb,
+    func: 53
+  };
+}
