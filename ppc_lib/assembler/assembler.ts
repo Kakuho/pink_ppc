@@ -23,21 +23,29 @@ function Run(){
 }
 
 function GenMachineCode(instruction: Instruction): number{
- if(instruction.form == "dform"){
-   console.log("DForm instruction");
-   let machine_word: number = instruction.opcode;
-   machine_word <<= 5;
-   machine_word |= instruction.rt;
-   machine_word <<= 5;
-   machine_word |= instruction.ra;
-   machine_word <<= 16;
-   machine_word |= instruction.d;
-   return machine_word >>> 0; // required because << operator in js implicitly converts to signed
- }
- else if(instruction.form == "xform"){
-   console.log("XForm instruction");
-   let machine_word: number = instruction.opcode;
- }
+  if(instruction.form == "dform"){
+    return GenMachineCodeDForm(instruction);
+  }
+  else if(instruction.form == "xform"){
+    return GenMachineCodeXForm(instruction);
+  }
+}
+
+function GenMachineCodeDForm(instruction: InstructionDForm): number{
+  console.log("DForm instruction");
+  let machine_word: number = instruction.opcode;
+  machine_word <<= 5;
+  machine_word |= instruction.rt;
+  machine_word <<= 5;
+  machine_word |= instruction.ra;
+  machine_word <<= 16;
+  machine_word |= instruction.d;
+  return machine_word >>> 0; // required because << operator in js implicitly converts to signed
+}
+
+function GenMachineCodeXForm(instruction: InstructionXForm): number{
+  console.log("XForm instruction");
+  throw "XForm Instruction Machine Codegen not implemented yet"
 }
 
 // Fixed Point Load Instructions
@@ -52,7 +60,7 @@ function Lbz(rt, ra, d): Instruction{
   };
 }
 
-function Lbzu(rt, ra, d): Instruction{
+  function Lbzu(rt, ra, d): Instruction{
   return {
     form: "dform",
     opcode: 35,
